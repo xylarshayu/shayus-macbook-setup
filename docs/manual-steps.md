@@ -15,7 +15,7 @@ Things no script can do: permissions macOS only grants from a click, sign-ins, a
 - [ ] **Clipboard history.** Press Cmd+Space, then Cmd+4. If it asks to turn clipboard history on, accept. Copy something and check it is listed. Then check the retention says 7 days in System Settings > Spotlight. [Details](02-clipboard-and-screenshots.md)
 - [ ] **Screenshot test.** Press Cmd+Shift+4, drag, then paste somewhere. No file should appear on the desktop.
 - [ ] **Finder Quick Actions.** Right-click any file > Quick Actions > Customise. Tick Copy Path and Open in Zed.
-- [ ] **Dock contents.** Drag out every app you do not want kept. This Mac keeps only System Settings, Ghostty and T3 Code. T3 Code is a personal-only app, so on a work Mac keep the first two.
+- [ ] **Dock contents.** Drag out every app you do not want kept. This Mac keeps only System Settings, Ghostty and T3 Code. T3 Code is an optional extension, so keep it only where you install it.
 - [ ] **Log out and back in once** if you set the dark appearance or icon style by script. They show fully only after that.
 - [ ] **Safari Develop menu.** Safari > Settings > Advanced > Show features for web developers.
 

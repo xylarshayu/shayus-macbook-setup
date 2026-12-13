@@ -2,14 +2,15 @@
 
 For a company-managed Mac. This page informs. You decide, and your employer's policy decides.
 
-Every item in this repository carries one of four tags:
+Every item in this repository carries one of five tags:
 
 | Tag | Meaning | What `./apply.sh --profile work` does |
 |---|---|---|
 | built-in setting | A macOS setting any user can change in System Settings. No software installed. | Applies it. |
 | third-party app, check policy first | Software from outside Apple, or a setting inside such software. | Skips it unless you add `--third-party`. |
 | needs admin rights | Needs an administrator password, or changes system-wide state. | Skips it unless you add `--admin`. Even then only the two `pmset` power settings are ever run, each after it says what it will run and asks. Everything else with this tag is checked, never set. |
-| personal only, never on a work machine | Chat, games, mesh VPN and file sync to personal machines, AI tools signed in with personal accounts. | Always skips it. No flag turns it on. |
+| optional extension, your choice per Mac | Apps that are not part of the base setup: the Claude app and T3 Code. | Skips it unless you add `--extensions`. |
+| personal only, never on a work machine | Chat, games, a mesh VPN client, a file sync tool, and the other AI tools signed in with personal accounts. | Always skips it. No flag turns it on. |
 
 ## The order to do it in
 
@@ -37,7 +38,7 @@ Say these out loud when you ask for approval.
 - **Zed setting `trust_all_worktrees` (third-party).** Trusts every folder you open. Leave it out at work.
 - **Zed telemetry (third-party).** The recorded settings leave crash diagnostics and usage metrics on, so Zed sends them to its maker. At work set both to false unless policy allows it.
 - **Safari: Allow JavaScript from Apple Events (personal only).** Lets other apps script logged-in pages. Leave it off.
-- **AI coding tools (personal only as recorded).** The ones on this Mac are signed in with personal accounts. At work use only what the employer provides, on work accounts.
+- **AI tools (optional extensions and personal only).** Claude and T3 Code are optional extensions: `--extensions` installs them. ChatGPT and codex are personal only. An AI tool sees the code and text you give it, so at work use only what the employer allows, signed in with a work account.
 
 ## Every setting and its tag
 
@@ -214,8 +215,8 @@ Say these out loud when you ask for approval.
 | Obsidian | nice to have | third-party app, check policy first |
 | IINA | nice to have | third-party app, check policy first |
 | Aerial | nice to have | third-party app, check policy first |
-| T3 Code | personal only | personal only, never on a work machine |
-| Claude | personal only | personal only, never on a work machine |
+| T3 Code | extension | optional extension, your choice per Mac |
+| Claude | extension | optional extension, your choice per Mac |
 | ChatGPT | personal only | personal only, never on a work machine |
 | codex | personal only | personal only, never on a work machine |
 | Discord | personal only | personal only, never on a work machine |

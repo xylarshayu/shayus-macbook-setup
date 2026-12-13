@@ -1,4 +1,4 @@
-# Everything except the personal-only apps.  brew bundle --file Brewfile
+# Everything except the optional extensions and the personal-only apps.  brew bundle --file Brewfile
 # On a company Mac check policy before installing any of it: see profiles/work.md.
 
 # needed

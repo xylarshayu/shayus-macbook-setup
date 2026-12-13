@@ -13,6 +13,7 @@ DRY_RUN=0
 PROFILE="personal"   # personal | work
 ALLOW_THIRD=0        # work profile: also handle third-party items
 ALLOW_ADMIN=0        # work profile: also handle items that need admin rights
+ALLOW_EXT=0          # work profile: also handle the optional extensions
 MINIMAL=0            # only the items marked for the short version
 
 ALL_SECTIONS="keyboard clipboard trackpad windows finder terminal vorssaint apps power other"
@@ -82,6 +83,7 @@ tag_allowed() {
     builtin)       return 0 ;;
     third-party)   [ "$ALLOW_THIRD" -eq 1 ] && return 0 ;;
     admin)         [ "$ALLOW_ADMIN" -eq 1 ] && return 0 ;;
+    extension)     [ "$ALLOW_EXT" -eq 1 ] && return 0 ;;
     personal-only) return 1 ;;
   esac
   return 1
@@ -91,6 +93,7 @@ tag_skip_reason() {
   case "$1" in
     third-party)   echo "third-party: check policy first, then rerun with --third-party" ;;
     admin)         echo "needs admin rights: rerun with --admin if you have them and policy allows" ;;
+    extension)     echo "optional extension: rerun with --extensions if you want it and policy allows" ;;
     personal-only) echo "personal only: never on a work machine" ;;
     *)             echo "not in this profile" ;;
   esac
@@ -381,9 +384,10 @@ Sections (default: all, in this order):
 
 Options:
   --profile personal|work   personal: everything (default). work: built-in settings only,
-                            unless the two flags below are given.
+                            unless the flags below are given.
   --third-party             work profile: also handle third-party apps and their settings
   --admin                   work profile: also handle items that need admin rights
+  --extensions              work profile: also handle the optional extensions (see docs/07-apps.md)
   --minimal                 only the short version (see minimal/README.md)
   --list                    list the sections and stop
 EOF
@@ -406,6 +410,7 @@ parse_args() {
       --profile=*) PROFILE="${1#--profile=}" ;;
       --third-party) ALLOW_THIRD=1 ;;
       --admin) ALLOW_ADMIN=1 ;;
+      --extensions) ALLOW_EXT=1 ;;
       --minimal) MINIMAL=1 ;;
       --list) for s in $ALL_SECTIONS; do printf '%-10s %s\n' "$s" "$(section_title "$s")"; done; exit 0 ;;
       -h|--help) usage; exit 0 ;;

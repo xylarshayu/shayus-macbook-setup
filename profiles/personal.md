@@ -12,7 +12,8 @@ Everything, for a Mac that is mine. This is the default profile, so no flag is n
 
 - **Third-party apps and their settings**: Ghostty, Vorssaint, Zed, the shell plugins and the development tools, without the extra `--third-party` flag.
 - **Items that need admin rights**: the two power settings. `apply.sh` still prints the command and asks before it runs `sudo`.
-- **Personal-only apps**, from `Brewfile.personal`: chat apps, games, music, a mesh VPN client, a file sync tool, and AI tools signed in with personal accounts.
+- **Optional extensions**, from `Brewfile.extensions`: the Claude app and T3 Code. They are on this Mac, so this profile includes them. To leave them off another personal Mac, install from the Brewfiles you want instead of running `./apply.sh apps`.
+- **Personal-only apps**, from `Brewfile.personal`: chat apps, games, music, a mesh VPN client, a file sync tool, and the other AI tools signed in with personal accounts.
 
 ## What still has to be done by hand
 

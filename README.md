@@ -38,7 +38,7 @@ On a company Mac, read [profiles/work.md](profiles/work.md) first and use `--pro
 | [Windows, Dock and appearance](docs/04-windows-and-dock.md) | Dark look, hidden Dock, desktop behaviour | `windows` |
 | [Finder and menu bar](docs/05-finder-and-menu-bar.md) | Finder search and Bin, Copy Path and Open in Zed, menu bar icons | `finder` |
 | [Terminal, shell and editor](docs/06-terminal-and-shell.md) | Ghostty, zsh and what it does, prompt, Zed, git | `terminal` |
-| [Apps and command line tools](docs/07-apps.md) | Every app, marked needed, nice to have or personal only | `apps` |
+| [Apps and command line tools](docs/07-apps.md) | Every app, marked needed, nice to have, optional extension or personal only | `apps` |
 | [Power and sleep](docs/08-power-and-sleep.md) | Always on while plugged in, closed-lid running | `power` |
 | [Everything else](docs/09-everything-else.md) | Region, AirDrop, wallpaper, Safari, and what is left out on purpose | `other` |
 | [Vorssaint](docs/10-vorssaint.md) | Window switcher, Dock previews, window shortcuts, notch panel | `vorssaint` |
@@ -82,7 +82,7 @@ Settings that are more than a single stored value (config files, the keyboard la
 ## Profiles
 
 - **[personal](profiles/personal.md)**: everything. The default.
-- **[work](profiles/work.md)**: for a company-managed Mac. Built-in settings only, unless you add `--third-party` or `--admin` after checking policy. Personal-only items are never applied. The page also lists everything here that has security weight.
+- **[work](profiles/work.md)**: for a company-managed Mac. Built-in settings only, unless you add `--third-party`, `--admin` or `--extensions` after checking policy. Personal-only items are never applied. The page also lists everything here that has security weight.
 - **[minimal](minimal/README.md)**: the short version. 18 built-in settings for any Mac, in about ten minutes.
 
 ## What is tested and what is not
@@ -104,6 +104,7 @@ lib/                    their shared code
 settings/defaults.tsv   every stored value
 apps/apps.tsv           every app and tool
 Brewfile                apps for any Mac
+Brewfile.extensions     optional extensions: the Claude app and T3 Code
 Brewfile.personal       apps for personal Macs only
 files/                  config files: Ghostty, zsh, Starship, Zed, git example, Finder Quick Actions
 docs/                   one page per area, plus the manual checklist

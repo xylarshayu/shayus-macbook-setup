@@ -1,0 +1,6 @@
+# Optional extensions: add them on the Macs where you want them.  brew bundle --file Brewfile.extensions
+# On a company Mac only if the employer allows the tool, signed in with a work account.
+
+# extension
+cask "t3-code"                          # AI coding app. Kept in the Dock on this Mac.
+cask "claude"                           # AI assistant app.

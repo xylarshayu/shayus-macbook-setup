@@ -37,8 +37,8 @@ Xcode	mas	Xcode	/Applications/Xcode.app	nice to have	third-party	From the App St
 Obsidian	cask	obsidian	/Applications/Obsidian.app	nice to have	third-party	Notes.
 IINA	cask	iina	/Applications/IINA.app	nice to have	third-party	Video player. Not set as the default player.
 Aerial	cask	aerial	/Applications/Aerial.app	nice to have	third-party	Video wallpaper and screen saver.
-T3 Code	cask	t3-code	/Applications/T3 Code (Beta).app	personal only	personal-only	AI coding app, signed in with personal accounts.
-Claude	cask	claude	/Applications/Claude.app	personal only	personal-only	AI assistant app, personal account.
+T3 Code	cask	t3-code	/Applications/T3 Code (Beta).app	extension	extension	AI coding app. Kept in the Dock on this Mac.
+Claude	cask	claude	/Applications/Claude.app	extension	extension	AI assistant app.
 ChatGPT	direct	chatgpt	/Applications/ChatGPT.app	personal only	personal-only	AI assistant app, personal account.
 codex	cask	codex	-	personal only	personal-only	AI coding command line tool, personal account.
 Discord	cask	discord	/Applications/Discord.app	personal only	personal-only	Chat. Needs Screen & System Audio Recording to share a screen.

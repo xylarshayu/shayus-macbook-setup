@@ -65,7 +65,7 @@ chk_dock_apps() {
 items_windows() {
   [ "$MINIMAL" -eq 1 ] && return 0
   item builtin info no "Apps kept in the Dock" chk_dock_apps no_fix \
-    "set by hand: drag an app out of the Dock to remove it, drag it in to keep it (T3 Code is a personal-only app)"
+    "set by hand: drag an app out of the Dock to remove it, drag it in to keep it (T3 Code is an optional extension)"
 }
 
 # ---------------------------------------------------------------- finder

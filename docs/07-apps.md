@@ -1,12 +1,13 @@
 # Apps and command line tools
 
-What is installed on this Mac and how much each one matters. `needed` means the setup on the other pages depends on it. `nice to have` is the development toolbox. `personal only` never goes on a work machine.
+What is installed on this Mac and how much each one matters. `needed` means the setup on the other pages depends on it. `nice to have` is the development toolbox. `extension` is optional: add it on the Macs where you want it. `personal only` never goes on a work machine.
 
 Install with Homebrew:
 
 ```sh
-brew bundle --file Brewfile            # needed and nice to have
-brew bundle --file Brewfile.personal   # personal machines only
+brew bundle --file Brewfile              # needed and nice to have
+brew bundle --file Brewfile.extensions   # optional extensions
+brew bundle --file Brewfile.personal     # personal machines only
 ```
 
 Homebrew calls a command line tool a formula and a full Mac app a cask, which is why some install commands say `--cask`.
@@ -60,12 +61,19 @@ Or let `./apply.sh apps` install whatever is missing. It only runs `brew install
 | IINA | `brew install --cask iina` | Video player. Not set as the default player. | third-party app, check policy first |
 | Aerial | `brew install --cask aerial` | Video wallpaper and screen saver. | third-party app, check policy first |
 
+## Optional extensions
+
+Not part of the base setup. They are on this Mac, so the personal profile includes them. With `--profile work` they are skipped unless you add `--extensions`, and at work that means only a tool the employer allows, signed in with a work account.
+
+| App or tool | Install | What it is for | Work profile |
+|---|---|---|---|
+| T3 Code | `brew install --cask t3-code` | AI coding app. Kept in the Dock on this Mac. | optional extension, your choice per Mac |
+| Claude | `brew install --cask claude` | AI assistant app. | optional extension, your choice per Mac |
+
 ## Personal only
 
 | App or tool | Install | What it is for | Work profile |
 |---|---|---|---|
-| T3 Code | `brew install --cask t3-code` | AI coding app, signed in with personal accounts. | personal only, never on a work machine |
-| Claude | `brew install --cask claude` | AI assistant app, personal account. | personal only, never on a work machine |
 | ChatGPT | official download | AI assistant app, personal account. | personal only, never on a work machine |
 | codex | `brew install --cask codex` | AI coding command line tool, personal account. | personal only, never on a work machine |
 | Discord | `brew install --cask discord` | Chat. Needs Screen & System Audio Recording to share a screen. | personal only, never on a work machine |
