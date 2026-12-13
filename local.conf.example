@@ -1,0 +1,9 @@
+# Copy to local.conf (which git ignores) and edit. Sourced by apply.sh and verify.sh.
+
+# Short name shown at the start of the shell prompt, so you can tell machines apart.
+# Letters, digits, spaces, dots, dashes and underscores only.
+PROMPT_LABEL="mac"
+
+# Name the `neofetch` banner shows if macOS returns no computer name.
+# Letters, digits, spaces, apostrophes, dots, dashes and underscores only.
+COMPUTER_FALLBACK="This Mac"

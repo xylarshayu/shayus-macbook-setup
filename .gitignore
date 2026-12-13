@@ -1,0 +1,4 @@
+# Per-machine values (prompt label, computer name). Never committed.
+local.conf
+*.bak-*
+.DS_Store

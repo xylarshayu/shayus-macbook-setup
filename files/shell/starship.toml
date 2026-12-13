@@ -1,0 +1,44 @@
+# Compact two-line prompt: machine label, directory, git, runtimes, duration.
+"$schema" = 'https://starship.rs/config-schema.json'
+format = '[@@PROMPT_LABEL@@](bold #7dcfff) $directory$git_branch$git_status$git_state$nodejs$python$cmd_duration$line_break$character'
+add_newline = true
+scan_timeout = 30
+command_timeout = 200
+
+[directory]
+style = 'bold #c0caf5'
+truncation_length = 3
+truncation_symbol = '…/'
+read_only = ' ro'
+
+[git_branch]
+symbol = 'git:'
+style = '#bb9af7'
+format = '[$symbol$branch]($style) '
+
+[git_status]
+style = '#e0af68'
+ignore_submodules = true
+
+[git_state]
+style = 'bold #f7768e'
+
+[nodejs]
+symbol = 'node '
+format = '[$symbol($version )]($style)'
+style = '#9ece6a'
+
+[python]
+symbol = 'py '
+format = '[$symbol($version )($virtualenv )]($style)'
+style = '#e0af68'
+
+[cmd_duration]
+min_time = 2000
+format = '[took $duration]($style) '
+style = '#a9b1d6'
+
+[character]
+success_symbol = '[❯](bold #7dcfff)'
+error_symbol = '[❯](bold #f7768e)'
+vimcmd_symbol = '[❮](bold #bb9af7)'

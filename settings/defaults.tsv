@@ -1,0 +1,166 @@
+# One row per stored value. Read by apply.sh and verify.sh. Tabs separate the columns, a dash means empty.
+# mode: set = apply.sh may write it, check = verify.sh only reports it.
+section	tag	scope	domain	key	type	value	mode	minimal	restart	guard	label
+keyboard	builtin	user	NSGlobalDomain	KeyRepeat	float	2	set	yes	-	-	Key repeat rate
+keyboard	builtin	user	NSGlobalDomain	InitialKeyRepeat	float	15	set	yes	-	-	Delay until repeat
+keyboard	builtin	user	NSGlobalDomain	AppleKeyboardUIMode	int	2	set	yes	-	-	Keyboard navigation
+keyboard	builtin	user	NSGlobalDomain	NSAutomaticCapitalizationEnabled	bool	true	set	no	-	-	Capitalise words automatically
+keyboard	builtin	user	NSGlobalDomain	NSAutomaticPeriodSubstitutionEnabled	bool	true	set	no	-	-	Full stop with double space
+keyboard	builtin	user	com.apple.keyboard.preferences	IsMixmojiSuggestionsEnabled	bool	false	check	no	-	-	Emoji mix suggestions
+keyboard	builtin	user	com.apple.TextInputMenu	visible	bool	false	check	no	-	-	Input menu in the menu bar
+clipboard	builtin	user	com.apple.screencapture	target	string	clipboard	set	yes	-	-	Screenshots go to the clipboard
+clipboard	builtin	user	com.apple.Spotlight	PasteboardHistoryEnabled	bool	true	set	yes	-	-	Clipboard history
+clipboard	builtin	user	com.apple.Spotlight	PasteboardHistoryTimeout	int	604800	set	yes	-	-	Clipboard history kept for 7 days
+trackpad	builtin	user	com.apple.AppleMultitouchTrackpad	Clicking	bool	true	set	yes	-	-	Tap to click [Clicking]
+trackpad	builtin	user	com.apple.driver.AppleBluetoothMultitouch.trackpad	Clicking	bool	true	set	yes	-	-	Tap to click [Clicking, Bluetooth]
+trackpad	builtin	host	NSGlobalDomain	com.apple.mouse.tapBehavior	int	2	set	yes	-	-	Tap to click [tapBehavior]
+trackpad	builtin	user	NSGlobalDomain	com.apple.trackpad.scaling	float	1.5	set	yes	-	-	Tracking speed
+trackpad	builtin	user	com.apple.AppleMultitouchTrackpad	ForceSuppressed	bool	true	set	yes	-	-	Force Click and haptic feedback [ForceSuppressed]
+trackpad	builtin	user	com.apple.AppleMultitouchTrackpad	ActuateDetents	int	0	set	yes	-	-	Force Click and haptic feedback [ActuateDetents]
+trackpad	builtin	user	NSGlobalDomain	com.apple.trackpad.forceClick	bool	false	set	yes	-	-	Force Click and haptic feedback [forceClick]
+trackpad	builtin	user	com.apple.AppleMultitouchTrackpad	TrackpadThreeFingerTapGesture	int	2	set	no	-	-	Look up [TrackpadThreeFingerTapGesture]
+trackpad	builtin	user	com.apple.driver.AppleBluetoothMultitouch.trackpad	TrackpadThreeFingerTapGesture	int	2	set	no	-	-	Look up [TrackpadThreeFingerTapGesture, Bluetooth]
+trackpad	builtin	host	NSGlobalDomain	com.apple.trackpad.threeFingerTapGesture	int	2	set	no	-	-	Look up [threeFingerTapGesture]
+trackpad	builtin	user	com.apple.AppleMultitouchTrackpad	FirstClickThreshold	int	1	set	no	-	-	Click pressure [FirstClickThreshold]
+trackpad	builtin	user	com.apple.AppleMultitouchTrackpad	SecondClickThreshold	int	1	set	no	-	-	Click pressure [SecondClickThreshold]
+trackpad	builtin	user	com.apple.AppleMultitouchTrackpad	TrackpadRightClick	bool	true	set	no	-	-	Secondary click [TrackpadRightClick]
+trackpad	builtin	user	com.apple.driver.AppleBluetoothMultitouch.trackpad	TrackpadRightClick	bool	true	set	no	-	-	Secondary click [TrackpadRightClick, Bluetooth]
+trackpad	builtin	host	NSGlobalDomain	com.apple.trackpad.enableSecondaryClick	bool	true	set	no	-	-	Secondary click [enableSecondaryClick]
+trackpad	builtin	user	com.apple.AppleMultitouchTrackpad	Dragging	bool	true	set	no	-	-	Tap and drag [Dragging]
+trackpad	builtin	user	com.apple.driver.AppleBluetoothMultitouch.trackpad	Dragging	bool	true	set	no	-	-	Tap and drag [Dragging, Bluetooth]
+trackpad	builtin	user	com.apple.AppleMultitouchTrackpad	DragLock	int	0	set	no	-	-	Tap and drag [DragLock]
+trackpad	builtin	user	com.apple.driver.AppleBluetoothMultitouch.trackpad	DragLock	bool	false	set	no	-	-	Tap and drag [DragLock, Bluetooth]
+trackpad	builtin	user	NSGlobalDomain	com.apple.scrollwheel.scaling	float	0.5882	set	no	-	-	Mouse scroll speed
+trackpad	builtin	user	NSGlobalDomain	com.apple.mouse.doubleClickThreshold	float	1.1	set	no	-	-	Double-click speed
+windows	builtin	user	NSGlobalDomain	AppleInterfaceStyle	string	Dark	set	yes	-	-	Dark appearance
+windows	builtin	user	NSGlobalDomain	AppleIconAppearanceTheme	string	ClearDark	set	no	-	-	Icon and widget style
+windows	builtin	user	NSGlobalDomain	AppleActionOnDoubleClick	string	Fill	set	no	-	-	Title double-click [AppleActionOnDoubleClick]
+windows	builtin	user	NSGlobalDomain	AppleMiniaturizeOnDoubleClick	bool	false	set	no	-	-	Title double-click [AppleMiniaturizeOnDoubleClick]
+windows	builtin	user	com.apple.dock	autohide	bool	true	set	yes	Dock	-	Dock hides itself
+windows	builtin	user	com.apple.dock	tilesize	float	41	set	no	Dock	-	Dock icon size and magnification [tilesize]
+windows	builtin	user	com.apple.dock	magnification	bool	true	set	no	Dock	-	Dock icon size and magnification [magnification]
+windows	builtin	user	com.apple.dock	largesize	float	95	set	no	Dock	-	Dock icon size and magnification [largesize]
+windows	builtin	user	com.apple.dock	mineffect	string	scale	set	no	Dock	-	Minimise with the scale effect
+windows	builtin	user	com.apple.dock	launchanim	bool	false	set	no	Dock	-	No bounce when an app opens
+windows	builtin	user	com.apple.dock	show-recents	bool	false	set	yes	Dock	-	No recent apps in the Dock
+windows	builtin	user	com.apple.dock	expose-group-apps	bool	true	set	no	Dock	-	Mission Control groups windows by app
+windows	builtin	user	com.apple.WindowManager	EnableStandardClickToShowDesktop	bool	false	set	yes	-	-	Clicking the wallpaper does not hide windows
+windows	builtin	user	com.apple.WindowManager	EnableTiledWindowMargins	bool	false	set	no	-	-	No gaps between tiled windows
+windows	builtin	user	com.apple.WindowManager	StandardHideDesktopIcons	bool	true	set	no	-	-	Desktop icons hidden [StandardHideDesktopIcons]
+windows	builtin	user	com.apple.WindowManager	HideDesktop	bool	true	set	no	-	-	Desktop icons hidden [HideDesktop]
+finder	builtin	user	com.apple.finder	FXDefaultSearchScope	string	SCcf	set	yes	Finder	-	Search looks in the current folder
+finder	builtin	user	com.apple.finder	FXRemoveOldTrashItems	bool	true	set	no	Finder	-	Bin empties itself after 30 days
+finder	builtin	user	com.apple.finder	ShowRecentTags	bool	false	set	no	Finder	-	No Recent Tags in the sidebar
+finder	builtin	host	com.apple.controlcenter	BatteryShowPercentage	bool	true	set	yes	ControlCenter	-	Battery percentage in the menu bar
+finder	builtin	host	com.apple.Spotlight	MenuItemHidden	bool	true	set	no	ControlCenter	-	Spotlight icon hidden from the menu bar
+finder	builtin	host	com.apple.controlcenter	Bluetooth	int	2	check	no	-	-	Bluetooth in the menu bar
+terminal	third-party	user	com.mitchellh.ghostty	SUAutomaticallyUpdate	bool	true	set	no	-	-	Ghostty updates itself
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.switcher	bool	true	set	no	-	quit:Vorssaint	Window switcher [module switcher]
+vorssaint	third-party	user	com.vorssaint.utils	switcherEnabled	bool	true	set	no	-	quit:Vorssaint	Window switcher [switcherEnabled]
+vorssaint	third-party	user	com.vorssaint.utils	switcherPreviewSize	string	normal	set	no	-	quit:Vorssaint	Window switcher [switcherPreviewSize]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.dockPreview	bool	true	set	no	-	quit:Vorssaint	Dock previews [module dockPreview]
+vorssaint	third-party	user	com.vorssaint.utils	dockPreviewEnabled	bool	true	set	no	-	quit:Vorssaint	Dock previews [dockPreviewEnabled]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.windowLayout	bool	true	set	no	-	quit:Vorssaint	Window layout shortcuts [module windowLayout]
+vorssaint	third-party	user	com.vorssaint.utils	windowLayoutShortcutsEnabled	bool	true	set	no	-	quit:Vorssaint	Window layout [windowLayoutShortcutsEnabled]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.notch	bool	true	set	no	-	quit:Vorssaint	Dynamic Island around the notch [module notch]
+vorssaint	third-party	user	com.vorssaint.utils	notchEnabled	bool	true	set	no	-	quit:Vorssaint	Dynamic Island around the notch [notchEnabled]
+vorssaint	third-party	user	com.vorssaint.utils	notchSize	string	spacious	set	no	-	quit:Vorssaint	Dynamic Island around the notch [notchSize]
+vorssaint	third-party	user	com.vorssaint.utils	notchLiquidGlassEnabled	bool	false	set	no	-	quit:Vorssaint	Dynamic Island [notchLiquidGlassEnabled]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.notchAccessories	bool	true	set	no	-	quit:Vorssaint	Dynamic Island features [module notchAccessories]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.notchCalendar	bool	true	set	no	-	quit:Vorssaint	Dynamic Island features [module notchCalendar]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.notchDownloads	bool	true	set	no	-	quit:Vorssaint	Dynamic Island features [module notchDownloads]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.notchGestures	bool	true	set	no	-	quit:Vorssaint	Dynamic Island features [module notchGestures]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.notchLiveEqualizer	bool	true	set	no	-	quit:Vorssaint	Dynamic Island features [module notchLiveEqualizer]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.notchLyrics	bool	true	set	no	-	quit:Vorssaint	Dynamic Island features [module notchLyrics]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.notchNotifications	bool	true	set	no	-	quit:Vorssaint	Dynamic Island features [module notchNotifications]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.notchQueue	bool	true	set	no	-	quit:Vorssaint	Dynamic Island features [module notchQueue]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.notchTimer	bool	true	set	no	-	quit:Vorssaint	Dynamic Island features [module notchTimer]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.notchWatch	bool	true	set	no	-	quit:Vorssaint	Dynamic Island features [module notchWatch]
+vorssaint	third-party	user	com.vorssaint.utils	notchAccessoriesEnabled	bool	true	set	no	-	quit:Vorssaint	Dynamic Island features [notchAccessoriesEnabled]
+vorssaint	third-party	user	com.vorssaint.utils	notchCalendarEnabled	bool	true	set	no	-	quit:Vorssaint	Dynamic Island features [notchCalendarEnabled]
+vorssaint	third-party	user	com.vorssaint.utils	notchDownloadsEnabled	bool	true	set	no	-	quit:Vorssaint	Dynamic Island features [notchDownloadsEnabled]
+vorssaint	third-party	user	com.vorssaint.utils	notchGesturesEnabled	bool	true	set	no	-	quit:Vorssaint	Dynamic Island features [notchGesturesEnabled]
+vorssaint	third-party	user	com.vorssaint.utils	notchLyricsEnabled	bool	true	set	no	-	quit:Vorssaint	Dynamic Island features [notchLyricsEnabled]
+vorssaint	third-party	user	com.vorssaint.utils	notchNotificationsEnabled	bool	true	set	no	-	quit:Vorssaint	Dynamic Island features [notchNotificationsEnabled]
+vorssaint	third-party	user	com.vorssaint.utils	notchQueueEnabled	bool	true	set	no	-	quit:Vorssaint	Dynamic Island features [notchQueueEnabled]
+vorssaint	third-party	user	com.vorssaint.utils	notchTimerEnabled	bool	true	set	no	-	quit:Vorssaint	Dynamic Island features [notchTimerEnabled]
+vorssaint	third-party	user	com.vorssaint.utils	notchWatchEnabled	bool	true	set	no	-	quit:Vorssaint	Dynamic Island features [notchWatchEnabled]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.notchAgents	bool	false	set	no	-	quit:Vorssaint	Dynamic Island features [module notchAgents]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.notchMascot	bool	false	set	no	-	quit:Vorssaint	Dynamic Island features [module notchMascot]
+vorssaint	third-party	user	com.vorssaint.utils	notchKeyboardLightControlHidden	bool	true	set	no	-	quit:Vorssaint	Island controls [notchKeyboardLightControlHidden]
+vorssaint	third-party	user	com.vorssaint.utils	notchScratchpadControlHidden	bool	true	set	no	-	quit:Vorssaint	Island controls [notchScratchpadControlHidden]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.cleaningMode	bool	true	set	no	-	quit:Vorssaint	Cleaning mode available
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.clipboardHistory	bool	false	set	no	-	quit:Vorssaint	Vorssaint clipboard module off
+vorssaint	third-party	user	com.vorssaint.utils	launchAtLoginWanted	bool	true	set	no	-	quit:Vorssaint	Opens at login
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.appUpdates	bool	false	set	no	-	quit:Vorssaint	Every other Vorssaint module off [module appUpdates]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.audioPriority	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module audioPriority]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.autoQuit	bool	false	set	no	-	quit:Vorssaint	Every other Vorssaint module off [module autoQuit]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.bluetoothSleep	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module bluetoothSleep]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.brightness	bool	false	set	no	-	quit:Vorssaint	Every other Vorssaint module off [module brightness]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.cameraPreview	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module cameraPreview]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.cleaner	bool	false	set	no	-	quit:Vorssaint	Every other Vorssaint module off [module cleaner]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.colorPicker	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module colorPicker]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.commandBar	bool	false	set	no	-	quit:Vorssaint	Every other Vorssaint module off [module commandBar]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.connectedDevices	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module connectedDevices]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.diskImageInstaller	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module diskImageInstaller]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.dockClick	bool	false	set	no	-	quit:Vorssaint	Every other Vorssaint module off [module dockClick]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.extraBrightness	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module extraBrightness]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.fanControl	bool	false	set	no	-	quit:Vorssaint	Every other Vorssaint module off [module fanControl]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.finderCutPaste	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module finderCutPaste]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.finderRename	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module finderRename]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.focusFollowsMouse	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module focusFollowsMouse]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.homebrew	bool	false	set	no	-	quit:Vorssaint	Every other Vorssaint module off [module homebrew]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.keyboardDebounce	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module keyboardDebounce]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.killProcess	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module killProcess]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.linearScroll	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module linearScroll]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.mediaTools	bool	false	set	no	-	quit:Vorssaint	Every other Vorssaint module off [module mediaTools]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.micMute	bool	false	set	no	-	quit:Vorssaint	Every other Vorssaint module off [module micMute]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.middleClick	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module middleClick]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.mixer	bool	false	set	no	-	quit:Vorssaint	Every other Vorssaint module off [module mixer]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.monitorCPU	bool	false	set	no	-	quit:Vorssaint	Every other Vorssaint module off [module monitorCPU]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.monitorDisk	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module monitorDisk]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.monitorGPU	bool	false	set	no	-	quit:Vorssaint	Every other Vorssaint module off [module monitorGPU]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.monitorMemory	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module monitorMemory]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.monitorNetwork	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module monitorNetwork]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.monitorPower	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module monitorPower]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.mouseAcceleration	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module mouseAcceleration]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.mouseButtonShortcuts	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module mouseButtonShortcuts]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.mouseClickDebounce	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module mouseClickDebounce]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.mouseNavigation	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module mouseNavigation]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.musicBlock	bool	false	set	no	-	quit:Vorssaint	Every other Vorssaint module off [module musicBlock]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.pastePlain	bool	false	set	no	-	quit:Vorssaint	Every other Vorssaint module off [module pastePlain]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.portManager	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module portManager]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.quickLauncher	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module quickLauncher]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.quickToggles	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module quickToggles]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.quitWindowProtection	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module quitWindowProtection]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.radialMenu	bool	false	set	no	-	quit:Vorssaint	Every other Vorssaint module off [module radialMenu]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.scratchpad	bool	false	set	no	-	quit:Vorssaint	Every other Vorssaint module off [module scratchpad]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.screenOCR	bool	false	set	no	-	quit:Vorssaint	Every other Vorssaint module off [module screenOCR]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.screenRecorder	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module screenRecorder]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.screenshot	bool	false	set	no	-	quit:Vorssaint	Every other Vorssaint module off [module screenshot]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.scrollHorizontal	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module scrollHorizontal]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.scrollInverter	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module scrollInverter]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.shelf	bool	false	set	no	-	quit:Vorssaint	Every other Vorssaint module off [module shelf]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.smoothScroll	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module smoothScroll]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.soundOutputSwitcher	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module soundOutputSwitcher]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.spacesOrder	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module spacesOrder]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.superKey	bool	false	set	no	-	quit:Vorssaint	Every other Vorssaint module off [module superKey]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.textSnippets	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module textSnippets]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.uninstaller	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module uninstaller]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.urlCleaner	bool	false	set	no	-	quit:Vorssaint	Every other Vorssaint module off [module urlCleaner]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.wallpaper	bool	false	set	no	-	quit:Vorssaint	Every other Vorssaint module off [module wallpaper]
+vorssaint	third-party	user	com.vorssaint.utils	featureAvailable.windowMaximizer	bool	false	set	no	-	quit:Vorssaint	Vorssaint off [module windowMaximizer]
+power	third-party	user	com.vorssaint.utils	featureAvailable.keepAwake	bool	true	set	no	-	quit:Vorssaint	Keep-awake [module keepAwake]
+power	third-party	user	com.vorssaint.utils	keepAwakeConnectedToPower	bool	true	set	no	-	quit:Vorssaint	Keep-awake [keepAwakeConnectedToPower]
+power	third-party	user	com.vorssaint.utils	keepAwakeAllowDisplaySleep	bool	true	set	no	-	quit:Vorssaint	Keep-awake [keepAwakeAllowDisplaySleep]
+power	third-party	user	com.vorssaint.utils	defaultDurationMinutes	int	0	set	no	-	quit:Vorssaint	Keep-awake [defaultDurationMinutes]
+power	third-party	user	com.vorssaint.utils	keepAwakeSwitchUsesUntil	bool	false	set	no	-	quit:Vorssaint	Keep-awake [keepAwakeSwitchUsesUntil]
+power	third-party	user	com.vorssaint.utils	batteryLimitPercent	int	20	set	no	-	quit:Vorssaint	Keep-awake stops at 20% battery
+power	admin	user	com.vorssaint.utils	clamshellPreferred	bool	true	check	no	-	quit:Vorssaint	Closed-lid keep-awake [clamshellPreferred]
+power	admin	user	com.vorssaint.utils	dimScreenOnLidClose	bool	true	check	no	-	quit:Vorssaint	Closed-lid keep-awake [dimScreenOnLidClose]
+power	admin	user	com.vorssaint.utils	vorssDisabledSleep	bool	true	check	no	-	-	System sleep disabled
+power	third-party	user	com.vorssaint.utils	keepAwakeActiveIcon	string	vorssaint	set	no	-	quit:Vorssaint	Keep-awake menu bar icon [keepAwakeActiveIcon]
+power	third-party	user	com.vorssaint.utils	keepAwakeIconTint	string	orange	set	no	-	quit:Vorssaint	Keep-awake menu bar icon [keepAwakeIconTint]
+power	third-party	user	com.vorssaint.utils	keepAwakeRightClickToggle	bool	true	set	no	-	quit:Vorssaint	Keep-awake menu bar icon [keepAwakeRightClickToggle]
+power	personal-only	user	com.vorssaint.utils	keepAwakeMouseJiggleIntervalMinutes	int	5	check	no	-	quit:Vorssaint	Mouse jiggle interval
+other	builtin	user	com.apple.sharingd	DiscoverableMode	string	Off	set	no	-	-	AirDrop receiving off

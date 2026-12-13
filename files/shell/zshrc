@@ -1,0 +1,63 @@
+# fnm: project version files select Node; the default is pinned deliberately.
+if [[ -x /opt/homebrew/bin/fnm ]]; then
+  eval "$(/opt/homebrew/bin/fnm env --use-on-cd --version-file-strategy recursive --shell zsh)"
+fi
+
+# Interactive shell conveniences (Homebrew packages; no startup downloads).
+# History stays local to this Mac. A leading space keeps a command out of history.
+HISTFILE=${HISTFILE:-$HOME/.zsh_history}
+HISTSIZE=100000
+SAVEHIST=100000
+setopt EXTENDED_HISTORY SHARE_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_SPACE
+setopt HIST_REDUCE_BLANKS HIST_VERIFY
+
+# Completion definitions must precede compinit. Keep its normal security audit.
+typeset -U fpath
+[[ -d /opt/homebrew/share/zsh/site-functions ]] && fpath=(/opt/homebrew/share/zsh/site-functions $fpath)
+[[ -d /opt/homebrew/share/zsh-completions ]] && fpath=(/opt/homebrew/share/zsh-completions $fpath)
+[[ -d /opt/homebrew/opt/rustup/share/zsh/site-functions ]] && fpath=(/opt/homebrew/opt/rustup/share/zsh/site-functions $fpath)
+[[ -d $HOME/.cache/zsh ]] || /bin/mkdir -p -m 700 "$HOME/.cache/zsh"
+autoload -Uz compinit
+compinit -d "$HOME/.cache/zsh/zcompdump-$ZSH_VERSION"
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
+zstyle ':completion:*:descriptions' format '[%d]'
+
+# Widget plugins need a real terminal; keep automated `zsh -lic` calls quiet.
+if [[ -t 0 && -t 1 ]]; then
+  if [[ -r "$HOME/.config/xylar-shell/interactive.zsh" ]]; then
+    source "$HOME/.config/xylar-shell/interactive.zsh"
+  fi
+  if [[ -x /opt/homebrew/bin/starship ]] && (( ! ${+_XYLAR_STARSHIP_LOADED} )); then
+    eval "$(/opt/homebrew/bin/starship init zsh)"
+    typeset -g _XYLAR_STARSHIP_LOADED=1
+  fi
+
+  # Ctrl-R searches history with fzf. Leave Ctrl-T/Alt-C and appearance for later.
+  if [[ -r /opt/homebrew/opt/fzf/shell/key-bindings.zsh ]]; then
+    FZF_CTRL_T_COMMAND='' FZF_ALT_C_COMMAND='' source /opt/homebrew/opt/fzf/shell/key-bindings.zsh
+  fi
+
+  # fzf-tab must follow compinit and precede widget-wrapping plugins.
+  if [[ -r /opt/homebrew/opt/fzf-tab/share/fzf-tab/fzf-tab.zsh ]]; then
+    zstyle ':completion:*' menu no
+    source /opt/homebrew/opt/fzf-tab/share/fzf-tab/fzf-tab.zsh
+  fi
+
+  # History-only suggestions are asynchronous; cap work on large pasted buffers.
+  ZSH_AUTOSUGGEST_STRATEGY=(history)
+  ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=200
+  if [[ -r /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]]; then
+    source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+  fi
+
+  # Highlighting loads last, after completion and autosuggestion widgets.
+  if [[ -r /opt/homebrew/opt/zsh-fast-syntax-highlighting/share/zsh-fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh ]]; then
+    source /opt/homebrew/opt/zsh-fast-syntax-highlighting/share/zsh-fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh
+  fi
+
+  # zoxide: `z <part>` jumps to a frecent directory, `zi` picks one with fzf.
+  # Interactive only, so `cd`s made by scripts don't train the database.
+  if [[ -x /opt/homebrew/bin/zoxide ]]; then
+    eval "$(/opt/homebrew/bin/zoxide init zsh)"
+  fi
+fi

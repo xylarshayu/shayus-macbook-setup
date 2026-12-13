@@ -1,0 +1,50 @@
+# name, how it is installed, Homebrew id, where the app lives, how much it matters, work profile tag, note. Tabs separate the columns.
+name	kind	id	path	need	tag	note
+Ghostty	cask	ghostty	/Applications/Ghostty.app	needed	third-party	Terminal. On the source Mac it came from the official download, the cask is the same app.
+Vorssaint	cask	vorssaint	/Applications/Vorssaint.app	needed	third-party	Window switcher, Dock previews, window shortcuts, notch panel, keep-awake. Needs Accessibility and Screen Recording.
+Zed	cask	zed	/Applications/Zed.app	needed	third-party	Code editor.
+git	formula	git	-	needed	third-party	Current git, newer than the one Apple ships.
+gh	formula	gh	-	needed	third-party	GitHub command line tool. Also the git credential helper.
+starship	formula	starship	-	needed	third-party	Shell prompt.
+fzf	formula	fzf	-	needed	third-party	Fuzzy finder. Powers Ctrl-R history search.
+fzf-tab	formula	fzf-tab	-	needed	third-party	Tab completion shown as a searchable list.
+zsh-autosuggestions	formula	zsh-autosuggestions	-	needed	third-party	Grey suggestion from history as you type.
+zsh-completions	formula	zsh-completions	-	needed	third-party	Extra tab completions.
+zsh-fast-syntax-highlighting	formula	zsh-fast-syntax-highlighting	-	needed	third-party	Colours commands as you type.
+zoxide	formula	zoxide	-	needed	third-party	`z part-of-name` jumps to a folder you use often.
+fnm	formula	fnm	-	needed	third-party	Node version manager. Switches version per project folder.
+uv	formula	uv	-	nice to have	third-party	Python versions and packages.
+go	formula	go	-	nice to have	third-party	Go toolchain.
+rustup	formula	rustup	-	nice to have	third-party	Rust toolchains.
+pnpm	formula	pnpm	-	nice to have	third-party	Node package manager.
+bun	formula	bun	-	nice to have	third-party	JavaScript runtime and package manager.
+yq	formula	yq	-	nice to have	third-party	YAML on the command line.
+gitleaks	formula	gitleaks	-	nice to have	third-party	Scans repositories for committed secrets.
+binaryen	formula	binaryen	-	nice to have	third-party	WebAssembly tools.
+colima	formula	colima	-	nice to have	third-party	Runs containers without Docker Desktop.
+docker	formula	docker	-	nice to have	third-party	Docker command line client (used with colima).
+kubernetes-cli	formula	kubernetes-cli	-	nice to have	third-party	kubectl.
+helm	formula	helm	-	nice to have	third-party	Kubernetes package manager.
+k9s	formula	k9s	-	nice to have	third-party	Terminal dashboard for Kubernetes.
+kubectx	formula	kubectx	-	nice to have	third-party	Switch Kubernetes cluster and namespace.
+stern	formula	stern	-	nice to have	third-party	Tail logs from several pods.
+awscli	formula	awscli	-	nice to have	third-party	AWS command line.
+azure-cli	cask	azure-cli	-	nice to have	third-party	Azure command line.
+gcloud-cli	cask	gcloud-cli	-	nice to have	third-party	Google Cloud command line.
+pulumi	formula	pulumi	-	nice to have	third-party	Infrastructure as code.
+doctl	formula	doctl	-	nice to have	third-party	DigitalOcean command line.
+Xcode	mas	Xcode	/Applications/Xcode.app	nice to have	third-party	From the App Store. Large. The Command Line Tools alone are enough for most work.
+Obsidian	cask	obsidian	/Applications/Obsidian.app	nice to have	third-party	Notes.
+IINA	cask	iina	/Applications/IINA.app	nice to have	third-party	Video player. Not set as the default player.
+Aerial	cask	aerial	/Applications/Aerial.app	nice to have	third-party	Video wallpaper and screen saver.
+T3 Code	cask	t3-code	/Applications/T3 Code (Beta).app	personal only	personal-only	AI coding app, signed in with personal accounts.
+Claude	cask	claude	/Applications/Claude.app	personal only	personal-only	AI assistant app, personal account.
+ChatGPT	direct	chatgpt	/Applications/ChatGPT.app	personal only	personal-only	AI assistant app, personal account.
+codex	cask	codex	-	personal only	personal-only	AI coding command line tool, personal account.
+Discord	cask	discord	/Applications/Discord.app	personal only	personal-only	Chat. Needs Screen & System Audio Recording to share a screen.
+Telegram	cask	telegram-desktop	/Applications/Telegram Desktop.app	personal only	personal-only	Chat.
+WhatsApp	cask	whatsapp	/Applications/WhatsApp.app	personal only	personal-only	Chat.
+Spotify	cask	spotify	/Applications/Spotify.app	personal only	personal-only	Music. Adds a helper that opens at login.
+Steam	cask	steam	/Applications/Steam.app	personal only	personal-only	Games. Opens at login.
+NetBird	direct	netbird	/Applications/NetBird.app	personal only	personal-only	Mesh VPN client. Installs a system service.
+syncthing	formula	syncthing	-	personal only	personal-only	File sync tool. Runs as a background service.

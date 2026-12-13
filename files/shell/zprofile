@@ -1,0 +1,17 @@
+
+eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+
+# User commands in ~/.local/bin.
+export PATH="$HOME/.local/bin:$PATH"
+
+# fnm default runtime for non-interactive login shells.
+# Interactive project switching remains in .zshrc.
+if [[ -d "$HOME/.local/share/fnm/aliases/default/bin" ]]; then
+  export PATH="$HOME/.local/share/fnm/aliases/default/bin:$PATH"
+fi
+
+# Local Rust and Go tools; rustup itself is managed by Homebrew.
+# Keep fnm's existing Node initialization above unchanged.
+typeset -U path
+path=("$HOME/.cargo/bin" /opt/homebrew/opt/rustup/bin $path "$HOME/go/bin" "$HOME/.bun/bin")
+export PATH

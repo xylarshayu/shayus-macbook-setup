@@ -1,0 +1,31 @@
+# Example ~/.gitconfig: no global identity, one identity per workspace folder.
+# Replace the folder names and file names with your own. Nothing here is a real account.
+
+[user]
+	# Refuse to commit unless a name and email are configured for the repository's folder.
+	useConfigOnly = true
+
+[init]
+	defaultBranch = main
+
+# Each workspace folder pulls in a small file that holds only [user] name and email.
+# The trailing slash matters: it matches every repository below that folder.
+[includeIf "gitdir:~/work/personal/"]
+	path = ~/.config/git/personal.gitconfig
+
+[includeIf "gitdir:~/work/company/"]
+	path = ~/.config/git/company.gitconfig
+
+# GitHub credentials come from the GitHub command line tool (run `gh auth login` once).
+[credential "https://github.com"]
+	helper =
+	helper = !gh auth git-credential
+
+[credential "https://gist.github.com"]
+	helper =
+	helper = !gh auth git-credential
+
+# ~/.config/git/personal.gitconfig then contains just:
+#   [user]
+#   	name = Your Name
+#   	email = you@example.com

@@ -1,0 +1,12 @@
+# Personal machines only. Never on a work machine.  brew bundle --file Brewfile.personal
+
+# personal only
+cask "t3-code"                          # AI coding app, signed in with personal accounts.
+cask "claude"                           # AI assistant app, personal account.
+cask "codex"                            # AI coding command line tool, personal account.
+cask "discord"                          # Chat. Needs Screen & System Audio Recording to share a screen.
+cask "telegram-desktop"                 # Chat.
+cask "whatsapp"                         # Chat.
+cask "spotify"                          # Music. Adds a helper that opens at login.
+cask "steam"                            # Games. Opens at login.
+brew "syncthing"                        # File sync tool. Runs as a background service.

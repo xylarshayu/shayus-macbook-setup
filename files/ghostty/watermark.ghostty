@@ -1,0 +1,6 @@
+# Faint corner watermark. Only added when the image file exists (see docs/06-terminal-and-shell.md).
+background-image = @@HOME@@/.config/xylar-shell/backgrounds/shayu-outline.png
+background-image-opacity = 0.06
+background-image-fit = contain
+background-image-position = bottom-right
+background-image-repeat = false

@@ -1,0 +1,12 @@
+
+# Use Ghostty's embedded JetBrains Mono (font-family stays unset).
+font-size = 14
+window-padding-x = 10
+window-padding-y = 10
+
+# Black glass: subtle translucency, readable foreground and restrained blur.
+background = 000000
+foreground = e6edf3
+background-opacity = 0.75
+background-blur = 20
+minimum-contrast = 1.1
