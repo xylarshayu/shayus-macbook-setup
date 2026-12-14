@@ -19,6 +19,8 @@ The shell setup is small on purpose: plugins come from Homebrew and are loaded d
 | [Homebrew share folder not group-writable](#homebrew-share-folder-not-group-writable) | Mode 755 | third-party app, check policy first |
 | [Login shell](#login-shell) | /bin/zsh (the macOS default) | built-in setting |
 | [Zed settings](#zed-settings) | See `files/zed/settings.json` | third-party app, check policy first |
+| [Claude Code context size](#claude-code-context-size) | 256,000 tokens | optional extension, your choice per Mac |
+| [Claude Code leaves no AI credit](#claude-code-leaves-no-ai-credit) | Commit and pull request credit empty, session link off | optional extension, your choice per Mac |
 | [Git refuses to guess who you are](#git-refuses-to-guess-who-you-are) | true | built-in setting |
 | [Git default branch name](#git-default-branch-name) | main | built-in setting |
 | [Git identity by folder](#git-identity-by-folder) | Pattern only: see `files/git/gitconfig.example` | built-in setting |
@@ -144,6 +146,27 @@ Editor settings: VS Code keyboard shortcuts, built-in AI features off, theme fol
 - **Basis:** FACT, read from this Mac.
 - **Security:** `trust_all_worktrees` lets every opened folder run its own tasks and language servers without asking. On a work Mac leave it out and trust folders one by one. Telemetry is on, so Zed sends crash reports and usage data to its maker: on a work Mac set both to false unless policy allows it.
 - **Work profile:** third-party app, check policy first.
+
+### Claude Code context size
+
+Claude Code is an AI coding tool that runs in the terminal. A token is a piece of text, roughly three quarters of a word. When a conversation grows to about 256,000 tokens, Claude Code summarises the older part and carries on from the summary. A larger number keeps more of the conversation word for word and costs more per message.
+
+- **On this Mac:** `"autoCompactWindow": 256000` in `~/.claude/settings.json`
+- **By script:** `./apply.sh terminal` sets that one key. Every other key in the file is kept, and the old file is kept as a `.bak` copy. The file is rewritten with its keys in alphabetical order.
+- **By hand:** Open `~/.claude/settings.json` and add the line. `files/claude/settings.json` shows it.
+- **Basis:** FACT for the value, read from this Mac. INFERENCE for what it does, taken from the key's name and from watching it happen.
+- **Work profile:** optional extension, your choice per Mac.
+
+### Claude Code leaves no AI credit
+
+By default Claude Code adds a line crediting itself to the commits and pull requests it writes, and a link back to the session. These three keys turn that off: the commit text and the pull request text are set to empty, and the session link is off. Commits then carry only the author's name.
+
+- **On this Mac:** `"attribution": { "commit": "", "pr": "", "sessionUrl": false }` in `~/.claude/settings.json`
+- **By script:** `./apply.sh terminal` sets those three keys. Every other key in the file is kept, and the old file is kept as a `.bak` copy.
+- **By hand:** Open `~/.claude/settings.json` and add the block. `files/claude/settings.json` shows it.
+- **Basis:** FACT, read from this Mac.
+- **Security:** Some employers and some open-source projects ask that AI help be disclosed on a commit or a pull request. Check the rule where you work before using this there.
+- **Work profile:** optional extension, your choice per Mac.
 
 ### Git refuses to guess who you are
 

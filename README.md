@@ -7,7 +7,7 @@ It holds two things:
 - **A record.** Every setting I rely on, in plain words: what it does, the exact value on my Mac, how to set it with a script, and where to click to set it by hand.
 - **Two scripts.** `apply.sh` makes a Mac match the record. `verify.sh` shows, setting by setting, whether it does.
 
-Recorded from a MacBook Air (Apple M5) on macOS 26.7. It covers 87 settings in 9 areas and 48 apps and tools.
+Recorded from a MacBook Air (Apple M5) on macOS 26.7. It covers 89 settings in 9 areas and 48 apps and tools.
 
 ## A new Mac in order
 
@@ -37,7 +37,7 @@ On a company Mac, read [profiles/work.md](profiles/work.md) first and use `--pro
 | [Trackpad and mouse](docs/03-trackpad-and-mouse.md) | Tap to click, pointer speed, Force Click off, tap and drag | `trackpad` |
 | [Windows, Dock and appearance](docs/04-windows-and-dock.md) | Dark look, hidden Dock, desktop behaviour | `windows` |
 | [Finder and menu bar](docs/05-finder-and-menu-bar.md) | Finder search and Bin, Copy Path and Open in Zed, menu bar icons | `finder` |
-| [Terminal, shell and editor](docs/06-terminal-and-shell.md) | Ghostty, zsh and what it does, prompt, Zed, git | `terminal` |
+| [Terminal, shell and editor](docs/06-terminal-and-shell.md) | Ghostty, zsh and what it does, prompt, Zed, Claude Code, git | `terminal` |
 | [Apps and command line tools](docs/07-apps.md) | Every app, marked needed, nice to have, optional extension or personal only | `apps` |
 | [Power and sleep](docs/08-power-and-sleep.md) | Always on while plugged in, closed-lid running | `power` |
 | [Everything else](docs/09-everything-else.md) | Region, AirDrop, wallpaper, Safari, and what is left out on purpose | `other` |
@@ -106,7 +106,7 @@ apps/apps.tsv           every app and tool
 Brewfile                apps for any Mac
 Brewfile.extensions     optional extensions: the Claude app and T3 Code
 Brewfile.personal       apps for personal Macs only
-files/                  config files: Ghostty, zsh, Starship, Zed, git example, Finder Quick Actions
+files/                  config files: Ghostty, zsh, Starship, Zed, Claude Code, git example, Finder Quick Actions
 docs/                   one page per area, plus the manual checklist
 profiles/               personal and work
 minimal/                the short version

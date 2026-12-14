@@ -147,6 +147,48 @@ fix_starship()    { install_file "$ROOT/files/shell/starship.toml" "$HOME/.confi
 chk_zed()         { file_state "$ROOT/files/zed/settings.json" "$HOME/.config/zed/settings.json" exact; }
 fix_zed()         { install_file "$ROOT/files/zed/settings.json" "$HOME/.config/zed/settings.json"; }
 
+# Claude Code keeps its settings in one JSON file that also holds things this repository does not manage
+# (permissions, hooks). So these steps read and set single keys and leave every other key as it is.
+CLAUDE_SETTINGS="$HOME/.claude/settings.json"
+claude_get() { plutil -extract "$1" raw -o - "$CLAUDE_SETTINGS" 2>/dev/null; }
+claude_fresh() { # true when there is no settings file yet, or it holds nothing
+  [ ! -s "$CLAUDE_SETTINGS" ] || [ "$(tr -d '[:space:]' < "$CLAUDE_SETTINGS")" = "{}" ]
+}
+claude_prepare() { # keep a copy of the old file; start a new one from SEED when there is none
+  local seed="$1"
+  mkdir -p "$(dirname "$CLAUDE_SETTINGS")" || return 1
+  if claude_fresh; then printf '%s\n' "$seed" > "$CLAUDE_SETTINGS"; return; fi
+  cp -p "$CLAUDE_SETTINGS" "$CLAUDE_SETTINGS.bak-$(date +%Y%m%d-%H%M%S)"
+}
+claude_tidy() { plutil -convert json -r "$CLAUDE_SETTINGS"; }
+chk_claude_compact() {
+  EXPECTED="256000"
+  if [ ! -e "$CLAUDE_SETTINGS" ]; then ACTUAL="no settings file"; return 1; fi
+  ACTUAL=$(claude_get autoCompactWindow) || ACTUAL="<unset>"
+  [ "$ACTUAL" = "$EXPECTED" ]
+}
+fix_claude_compact() {
+  claude_prepare '{"autoCompactWindow":256000}' || return 1
+  plutil -replace autoCompactWindow -integer 256000 "$CLAUDE_SETTINGS" && claude_tidy
+}
+chk_claude_attribution() {
+  local commit pr url
+  EXPECTED="commit and pull request text empty, session link off"
+  if [ ! -e "$CLAUDE_SETTINGS" ]; then ACTUAL="no settings file"; return 1; fi
+  if ! commit=$(claude_get attribution.commit) || ! pr=$(claude_get attribution.pr) || ! url=$(claude_get attribution.sessionUrl); then
+    ACTUAL="not set: Claude Code adds its own credit"; return 1
+  fi
+  if [ -z "$commit" ] && [ -z "$pr" ] && [ "$url" = "false" ]; then ACTUAL="$EXPECTED"; return 0; fi
+  ACTUAL="set to something else"; return 1
+}
+fix_claude_attribution() {
+  claude_prepare '{"attribution":{}}' || return 1
+  claude_get attribution >/dev/null || plutil -replace attribution -json '{}' "$CLAUDE_SETTINGS" || return 1
+  plutil -replace attribution.commit -string "" "$CLAUDE_SETTINGS" &&
+    plutil -replace attribution.pr -string "" "$CLAUDE_SETTINGS" &&
+    plutil -replace attribution.sessionUrl -bool false "$CLAUDE_SETTINGS" && claude_tidy
+}
+
 chk_brew_share() {
   EXPECTED="755"
   [ -d /opt/homebrew/share ] || { ACTUAL="<no Homebrew yet>"; return 2; }
@@ -197,6 +239,10 @@ items_terminal() {
     "would run: chmod go-w /opt/homebrew/share (stops the zsh completion security warning)"
   item builtin check no "Login shell" chk_login_shell no_fix "chsh -s /bin/zsh"
   item third-party set no "Zed settings" chk_zed fix_zed "would write ~/.config/zed/settings.json"
+  item extension set no "Claude Code: summarise the conversation at 256,000 tokens" chk_claude_compact fix_claude_compact \
+    "would set autoCompactWindow to 256000 in ~/.claude/settings.json (other keys kept, old file kept as .bak)"
+  item extension set no "Claude Code: no AI credit on commits and pull requests" chk_claude_attribution fix_claude_attribution \
+    "would set attribution.commit and attribution.pr to empty and attribution.sessionUrl to false in ~/.claude/settings.json (other keys kept, old file kept as .bak)"
   item builtin set no "Git: no identity unless a folder sets one" chk_git_configonly fix_git_configonly \
     "would run: git config --global user.useConfigOnly true (the old config is kept as a .bak copy)"
   item builtin set no "Git: default branch name" chk_git_branch fix_git_branch \

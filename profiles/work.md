@@ -127,6 +127,8 @@ Say these out loud when you ask for approval.
 | [Homebrew share folder not group-writable](../docs/06-terminal-and-shell.md#homebrew-share-folder-not-group-writable) | third-party app, check policy first | script |
 | [Login shell](../docs/06-terminal-and-shell.md#login-shell) | built-in setting | hand |
 | [Zed settings](../docs/06-terminal-and-shell.md#zed-settings) | third-party app, check policy first | script |
+| [Claude Code context size](../docs/06-terminal-and-shell.md#claude-code-context-size) | optional extension, your choice per Mac | script |
+| [Claude Code leaves no AI credit](../docs/06-terminal-and-shell.md#claude-code-leaves-no-ai-credit) | optional extension, your choice per Mac | script |
 | [Git refuses to guess who you are](../docs/06-terminal-and-shell.md#git-refuses-to-guess-who-you-are) | built-in setting | script |
 | [Git default branch name](../docs/06-terminal-and-shell.md#git-default-branch-name) | built-in setting | script |
 | [Git identity by folder](../docs/06-terminal-and-shell.md#git-identity-by-folder) | built-in setting | hand |
