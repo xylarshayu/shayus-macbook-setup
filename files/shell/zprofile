@@ -15,3 +15,9 @@ fi
 typeset -U path
 path=("$HOME/.cargo/bin" /opt/homebrew/opt/rustup/bin $path "$HOME/go/bin" "$HOME/.bun/bin")
 export PATH
+
+# Lines for this Mac only (work tools, helpers that read secrets from the
+# Keychain) go in ~/.zprofile.local, which this repository never writes.
+if [[ -r "$HOME/.zprofile.local" ]]; then
+  source "$HOME/.zprofile.local"
+fi

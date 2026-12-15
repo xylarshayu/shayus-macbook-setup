@@ -61,3 +61,9 @@ if [[ -t 0 && -t 1 ]]; then
     eval "$(/opt/homebrew/bin/zoxide init zsh)"
   fi
 fi
+
+# Lines for this Mac only (work tools, helpers that read secrets from the
+# Keychain) go in ~/.zshrc.local, which this repository never writes.
+if [[ -r "$HOME/.zshrc.local" ]]; then
+  source "$HOME/.zshrc.local"
+fi

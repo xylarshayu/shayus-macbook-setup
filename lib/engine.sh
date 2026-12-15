@@ -318,6 +318,14 @@ render_file() {
 # in this repository can differ from the comments on a given Mac.
 strip_comments() { grep -v -E '^[[:space:]]*(#.*)?$' || true; }
 
+# Some tools (security agents, installers) add their own blocks to shell files,
+# fenced by "# <name>-start" and "# <name>-end" comment lines. These helpers let
+# install_file keep those blocks and file_state ignore them.
+MANAGED_START='^# [A-Za-z0-9._-]+-start$'
+MANAGED_END='^# [A-Za-z0-9._-]+-end$'
+managed_blocks()         { awk -v s="$MANAGED_START" -v e="$MANAGED_END" '$0 ~ s {b=1} b {print} $0 ~ e {b=0}' "$1"; }
+without_managed_blocks() { awk -v s="$MANAGED_START" -v e="$MANAGED_END" '$0 ~ s {b=1} !b {print} $0 ~ e {b=0}'; }
+
 # file_state SRC DEST HOW  (HOW: lines = ignore comments and blank lines, exact = byte for byte)
 file_state() {
   local src="$1" dest="$2" how="$3"
@@ -326,18 +334,22 @@ file_state() {
   if [ "$how" = "exact" ]; then
     if render_file "$src" | cmp -s - "$dest"; then ACTUAL="same"; return 0; fi
   else
-    if [ "$(render_file "$src" | strip_comments)" = "$(strip_comments < "$dest")" ]; then ACTUAL="same"; return 0; fi
+    if [ "$(render_file "$src" | strip_comments)" = "$(without_managed_blocks < "$dest" | strip_comments)" ]; then ACTUAL="same"; return 0; fi
   fi
   ACTUAL="differs"; return 1
 }
 
-install_file() { # SRC DEST
-  local src="$1" dest="$2"
+install_file() { # SRC DEST  (keeps any blocks other tools manage in DEST)
+  local src="$1" dest="$2" blocks=""
   mkdir -p "$(dirname "$dest")" || return 1
   if [ -e "$dest" ]; then
     cp -p "$dest" "$dest.bak-$(date +%Y%m%d-%H%M%S)" || return 1
+    blocks=$(managed_blocks "$dest")
   fi
-  render_file "$src" > "$dest"
+  render_file "$src" > "$dest" || return 1
+  if [ -n "$blocks" ]; then
+    printf '\n%s\n' "$blocks" >> "$dest"
+  fi
 }
 
 # ---------------------------------------------------------------- summary

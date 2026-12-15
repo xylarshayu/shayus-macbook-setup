@@ -71,6 +71,7 @@ Runs once per login shell: puts Homebrew on the PATH (the list of folders the sh
 - **On this Mac:** See `files/shell/zprofile`
 - **By script:** `./apply.sh terminal` writes `~/.zprofile` and keeps the old one as a `.bak` copy.
 - **By hand:** Copy `files/shell/zprofile` to `~/.zprofile`.
+- **Lines for one Mac only:** put them in `~/.zprofile.local`, which `~/.zprofile` reads last and this repository never writes. Blocks that other tools add between `# <name>-start` and `# <name>-end` lines (some security agents do this) are kept when the script rewrites the file, and `verify.sh` ignores them.
 - **Basis:** FACT, read from this Mac.
 - **Work profile:** third-party app, check policy first.
 
@@ -81,6 +82,7 @@ Everything the shell does while you type. Listed one by one under What the shell
 - **On this Mac:** See `files/shell/zshrc`
 - **By script:** `./apply.sh terminal` writes `~/.zshrc` and keeps the old one as a `.bak` copy.
 - **By hand:** Copy `files/shell/zshrc` to `~/.zshrc`.
+- **Lines for one Mac only:** put them in `~/.zshrc.local`, which `~/.zshrc` reads last and this repository never writes. Blocks that other tools add between `# <name>-start` and `# <name>-end` lines (some security agents do this) are kept when the script rewrites the file, and `verify.sh` ignores them.
 - **Basis:** FACT, read from this Mac.
 - **Why:** A deliberately small set: plugins loaded straight from Homebrew, no plugin framework, nothing downloaded at shell start.
 - **Work profile:** third-party app, check policy first.
